@@ -18,6 +18,9 @@ class Webhook {
   }
 
   // Generate a webhook to pass new claim data to the ssp-api.
+  // The claim object is passed through as-is: its `proofOfBurnTxid` key is part
+  // of the wire format consumed by ipfs-file-pin-service, so it is not renamed
+  // even though it may now hold a BCH payment txid (PS010 v2).
   async webhookNewClaim (claim) {
     try {
       const url = `${this.config.pinUrl}/ipfs/pin-claim`

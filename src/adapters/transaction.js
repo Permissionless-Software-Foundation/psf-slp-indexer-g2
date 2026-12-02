@@ -988,6 +988,12 @@ class Transaction {
         ).split(' ')
         console.log(`script: ${JSON.stringify(script, null, 2)}`)
 
+        // PS010 v2: the first claim field carries EITHER the BCH payment txid
+        // (new, BCH-only pinning path) OR a legacy PSF proof-of-burn txid. The
+        // indexer does not parse the PSP1 pool-registry OP_RETURNs and does not
+        // validate payments; ipfs-file-pin-service dual-validates this field
+        // against the pool-registry epoch (PS010 v2 §5.2). The name is kept
+        // (and passed through unchanged) for backwards compatibility.
         let proofOfBurnTxid
         if (script[2]) {
           proofOfBurnTxid = script[2]
